@@ -25,7 +25,7 @@ export const ResolutionCard = ({ resolution }) => {
 
   return (
     <Link to={`/resolution/${resolution.id}`} className="block">
-      <div className="bg-[#1F2937] p-4 rounded-xl mb-3 flex items-center justify-between hover:bg-[#252f3f] transition-colors">
+      <div className="bg-theme-card p-4 rounded-xl mb-3 flex items-center justify-between hover:opacity-90 transition-colors border border-theme">
         <div className="flex items-center gap-4 flex-1">
           <div className={cn("p-3 rounded-full bg-opacity-20 flex items-center justify-center", 
             resolution.color ? resolution.color.replace('text-', 'bg-') : 'bg-gray-700',
@@ -35,8 +35,8 @@ export const ResolutionCard = ({ resolution }) => {
           </div>
           
           <div className="flex-1">
-            <h3 className="font-semibold text-white text-sm sm:text-base">{resolution.title}</h3>
-            <div className="flex justify-between items-center text-xs text-gray-400 mt-1 mb-1">
+            <h3 className="font-semibold text-theme-primary text-sm sm:text-base">{resolution.title}</h3>
+            <div className="flex justify-between items-center text-xs text-theme-secondary mt-1 mb-1">
               <span>
                 {resolution.status === 'completed' ? 'Objectif atteint !' : 
                  resolution.status === 'failed' ? 'Échoué cette semaine' :
@@ -44,7 +44,7 @@ export const ResolutionCard = ({ resolution }) => {
               </span>
             </div>
             
-            <div className="h-1.5 w-full bg-gray-700 rounded-full overflow-hidden">
+            <div className="h-1.5 w-full bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
               <div 
                 className={cn("h-full rounded-full transition-all duration-500", progressBarColor)} 
                 style={{ width: `${resolution.status === 'completed' ? 100 : progressPercentage}%` }}
@@ -53,7 +53,7 @@ export const ResolutionCard = ({ resolution }) => {
           </div>
         </div>
         
-        <ChevronRight className="text-gray-500 ml-2" size={20} />
+        <ChevronRight className="text-gray-400 ml-2" size={20} />
       </div>
     </Link>
   );
@@ -61,12 +61,12 @@ export const ResolutionCard = ({ resolution }) => {
 
 export const StatCard = ({ label, value, subLabel, icon: Icon, type = 'default' }) => {
   return (
-    <div className="bg-[#1F2937] p-4 rounded-xl flex-1 min-w-[140px]">
+    <div className="bg-theme-card p-4 rounded-xl flex-1 min-w-[140px] border border-theme">
       {Icon && <Icon className={cn("mb-2", type === 'success' ? "text-green-400" : "text-yellow-400")} size={24} />}
       {!Icon && <div className="text-2xl font-bold text-teal-400 mb-1">%</div>}
       
-      <p className="text-gray-400 text-xs">{label}</p>
-      <p className="text-2xl font-bold text-white mt-1">{value}</p>
+      <p className="text-theme-secondary text-xs">{label}</p>
+      <p className="text-2xl font-bold text-theme-primary mt-1">{value}</p>
       {subLabel && <p className="text-gray-500 text-xs mt-1">{subLabel}</p>}
     </div>
   );
