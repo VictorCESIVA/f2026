@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --color-background: #111827; /* Dark blue/slate background */
+  --color-card: #1F2937; /* Slightly lighter card background */
+  --color-text-primary: #F9FAFB;
+  --color-text-secondary: #9CA3AF;
+  --color-accent: #2DD4BF; /* Teal accent */
+  --color-accent-hover: #14B8A6;
+  --color-warning: #FBBF24; /* Yellow for "En cours" */
+  --color-danger: #F87171; /* Red for "Failed" */
+  --color-success: #34D399; /* Green for "Success" */
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
